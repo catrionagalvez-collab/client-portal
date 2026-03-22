@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Client Portal — Owl Media 247</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#1a1a2e;--cream:#f7f3ed;--warm:#ede8e1;--gold:#c9a84c;--muted:#7a7068;--divider:#ddd8d0;--card-bg:#ffffff;--s-new:#e8f4f0;--s-new-t:#2d7a5e;--s-review:#fef6e4;--s-review-t:#a0720c;--s-done:#f0f0f0;--s-done-t:#666}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh}
+header{background:var(--ink);padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:68px;position:sticky;top:0;z-index:200}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{width:34px;height:34px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px}
+.logo-text{font-family:'Playfair Display',serif;color:#fff;font-size:17px}
+.logo-text span{color:var(--gold)}
+.header-right{text-align:right}
+.client-name-hdr{color:#fff;font-size:14px;font-weight:500}
+.portal-tag{color:var(--gold);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;margin-top:2px}
+.hero{background:linear-gradient(135deg,#222240 0%,#1a1a2e 60%,#2a1f3d 100%);padding:44px 48px 36px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-80px;top:-80px;width:380px;height:380px;border-radius:50%;border:1px solid rgba(201,168,76,0.12)}
+.eyebrow{font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(24px,3.5vw,38px);color:#fff;line-height:1.2;margin-bottom:12px}
+.hero p{color:rgba(255,255,255,0.58);font-size:14px;max-width:520px;line-height:1.75}
+.notes-panel{background:var(--card-bg);border-bottom:1px solid var(--divider);padding:22px 48px;display:flex;gap:18px;align-items:flex-start}
+.notes-owl{width:36px;height:36px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;margin-top:2px}
+.notes-from{font-size:10px;text-transform:uppercase;letter-spacing:0.12em;color:var(--gold);margin-bottom:6px}
+.notes-text{font-size:14px;line-height:1.8;color:var(--ink);white-space:pre-wrap}
+.progress-band{background:var(--card-bg);border-bottom:1px solid var(--divider);padding:18px 48px;display:flex;align-items:center;gap:24px}
+.progress-label{font-size:12px;color:var(--muted);white-space:nowrap;min-width:140px}
+.progress-track{flex:1;height:6px;background:var(--warm);border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),#2d7a5e);border-radius:99px;transition:width 0.4s ease}
+.progress-pct{font-size:13px;font-weight:500;color:var(--ink);min-width:38px;text-align:right}
+.stats-row{display:flex;gap:1px;background:var(--divider);border-bottom:1px solid var(--divider)}
+.stat{flex:1;background:var(--card-bg);padding:16px 20px;text-align:center}
+.stat-n{font-family:'Playfair Display',serif;font-size:26px;color:var(--ink);display:block}
+.stat-l{font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-top:3px}
+.tabs-wrapper{background:var(--card-bg);border-bottom:1px solid var(--divider);position:sticky;top:68px;z-index:100}
+.tabs{display:flex;padding:0 48px;overflow-x:auto}
+.tab{padding:14px 22px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:color 0.15s,border-color 0.15s;user-select:none}
+.tab:hover{color:var(--ink)}
+.tab.active{color:var(--ink);border-bottom-color:var(--gold)}
+.tab .tab-badge{display:inline-block;margin-left:6px;padding:1px 7px;background:var(--warm);border-radius:20px;font-size:10px;color:var(--muted)}
+.tab.active .tab-badge{background:var(--gold);color:#fff}
+.main{max-width:900px;margin:0 auto;padding:36px 32px 60px}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+.panel-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--divider)}
+.panel-title{font-family:'Playfair Display',serif;font-size:20px}
+.btn-bulk{padding:7px 14px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;border:1px solid var(--divider);border-radius:4px;background:var(--card-bg);color:var(--muted);cursor:pointer;transition:all 0.15s}
+.btn-bulk-approve:hover{background:#2d7a5e;border-color:#2d7a5e;color:#fff}
+.deliverables{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card-bg);border:1px solid var(--divider);border-radius:4px;overflow:hidden;transition:box-shadow 0.2s}
+.card:hover{box-shadow:0 3px 16px rgba(0,0,0,0.06)}
+.card-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;cursor:pointer;user-select:none;gap:12px}
+.card-left{display:flex;align-items:center;gap:14px;flex:1;min-width:0}
+.item-num{font-family:'Playfair Display',serif;font-size:18px;color:var(--divider);min-width:28px;text-align:right;flex-shrink:0}
+.card-icon{width:36px;height:36px;background:var(--ink);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.card-info{min-width:0}
+.card-info h3{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-info p{font-size:11px;color:var(--muted);margin-top:2px}
+.card-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.status-pill{font-size:10px;font-weight:500;letter-spacing:0.06em;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.s-new{background:var(--s-new);color:var(--s-new-t)}
+.s-review{background:var(--s-review);color:var(--s-review-t)}
+.s-done{background:var(--s-done);color:var(--s-done-t)}
+.chevron{color:var(--muted);font-size:10px;transition:transform 0.2s}
+.card.open .chevron{transform:rotate(180deg)}
+.card-body{display:none;padding:0 20px 20px;border-top:1px solid var(--warm)}
+.card.open .card-body{display:block}
+.content-preview{background:var(--cream);border-left:3px solid var(--gold);padding:16px 18px;margin:16px 0;font-size:13.5px;line-height:1.85;color:#333;white-space:pre-wrap;border-radius:0 4px 4px 0}
+.feedback-label{font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);display:block;margin-bottom:8px}
+.feedback-textarea{width:100%;border:1px solid var(--divider);border-radius:4px;padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--ink);background:#fff;resize:vertical;min-height:80px;transition:border-color 0.2s;outline:none}
+.feedback-textarea:focus{border-color:var(--gold)}
+.feedback-row{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:10px;flex-wrap:wrap}
+.approval-btns{display:flex;gap:8px}
+.btn{padding:8px 18px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;border:none;border-radius:4px;cursor:pointer;transition:opacity 0.15s,transform 0.1s}
+.btn:active{transform:scale(0.97)}
+.btn-approve{background:#2d7a5e;color:#fff}
+.btn-approve:hover{opacity:0.85}
+.btn-changes{background:var(--warm);color:var(--ink);border:1px solid var(--divider)}
+.btn-changes:hover{background:var(--divider)}
+.btn-send{background:var(--ink);color:#fff}
+.btn-send:hover{opacity:0.85}
+.saved-note{display:none;font-size:11px;color:var(--s-new-t);background:var(--s-new);padding:6px 12px;border-radius:4px;margin-top:8px}
+.footer{text-align:center;padding:36px 24px;border-top:1px solid var(--divider);color:var(--muted);font-size:13px;line-height:1.8}
+.footer strong{color:var(--ink)}
+.footer a{color:var(--gold);text-decoration:none;font-size:12px}
+@media(max-width:640px){header{padding:0 16px}.hero{padding:32px 16px 28px}.notes-panel{padding:18px 16px}.progress-band{padding:14px 16px}.tabs{padding:0 16px}.main{padding:24px 14px 48px}.stats-row{flex-wrap:wrap}.stat{min-width:50%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><div class="logo-icon">🦉</div><div class="logo-text">Owl Media <span>247</span></div></div>
+  <div class="header-right"><div class="client-name-hdr" id="clientNameHdr"></div><div class="portal-tag">Content Review Portal</div></div>
+</header>
+<div class="hero">
+  <div class="eyebrow">Your Content Review Portal</div>
+  <h1 id="heroTitle"></h1>
+  <p id="heroSub"></p>
+</div>
+<div class="notes-panel">
+  <div class="notes-owl">🦉</div>
+  <div><div class="notes-from">A note from Catriona</div><div class="notes-text" id="notesText"></div></div>
+</div>
+<div class="progress-band">
+  <div class="progress-label" id="progressLabel">0 of 0 approved</div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  <div class="progress-pct" id="progressPct">0%</div>
+</div>
+<div class="stats-row">
+  <div class="stat"><span class="stat-n" id="statTotal">0</span><div class="stat-l">Total Pieces</div></div>
+  <div class="stat"><span class="stat-n" id="statNew">0</span><div class="stat-l">Awaiting Review</div></div>
+  <div class="stat"><span class="stat-n" id="statApproved">0</span><div class="stat-l">Approved</div></div>
+  <div class="stat"><span class="stat-n" id="statChanges">0</span><div class="stat-l">Changes Requested</div></div>
+</div>
+<div class="tabs-wrapper"><div class="tabs" id="tabsNav"></div></div>
+<div class="main" id="mainContent"></div>
+<script>
+const CLIENT_NAME="Graham Healthcare Group";
+const MONTH_LABEL="";
+const CLIENT_NOTES="Hi Wendy, welcome to your content review portal!\n\nHere's how it works:\n\n1. Use the tabs at the top to browse each content type — LinkedIn, Facebook, Emails, Landing Page, and Flyers.\n2. Click any piece to expand it and read the full content.\n3. Leave your thoughts in the feedback box — be as specific as you like!\n4. Click Approve if you're happy with it, or Request Changes if you'd like edits.\n5. Hit Send Feedback to fire your notes straight to my inbox.\n\nYou can also use the Approve All button on any tab if you're happy with an entire batch.\n\nThe progress bar tracks how many pieces are approved overall.\n\nAny questions at all, just reply to this email or call me directly. I'll action all feedback within 48 hours.\n\nCatriona";
+const DELIVERABLES=[{"type":"linkedin","status":"new","title":"Post #1","description":"","content":"Your nurses care deeply. Your team works hard. The issue isn’t effort or compassion—it’s the way hospice education has always been delivered: verbally, during crisis moments, by individual clinicians with different communication styles, to families who are too overwhelmed to retain it."}];
+const STATUS_LABELS={new:'Ready to Review',review:'Changes Requested',done:'Approved'};
+const STATUS_CLASSES={new:'s-new',review:'s-review',done:'s-done'};
+const TYPE_META={linkedin:{label:'LinkedIn',icon:'💼'},facebook:{label:'Facebook',icon:'📘'},email:{label:'Emails',icon:'✉️'},landing:{label:'Landing Page',icon:'🖥️'},flyer:{label:'Flyers',icon:'📄'}};
+const groups={};
+DELIVERABLES.forEach((d,i)=>{d._idx=i;if(!groups[d.type])groups[d.type]=[];groups[d.type].push(d)});
+const itemState=DELIVERABLES.map(d=>({status:d.status}));
+document.getElementById('clientNameHdr').textContent=CLIENT_NAME;
+document.getElementById('heroTitle').textContent='Welcome, '+CLIENT_NAME;
+document.getElementById('heroSub').textContent='Your '+MONTH_LABEL+' content is ready for review. Expand each piece, leave your feedback, and mark it approved or request changes. Catriona will action all notes within 48 hours.';
+document.getElementById('notesText').textContent=CLIENT_NOTES;
+const tabsNav=document.getElementById('tabsNav');
+const mainContent=document.getElementById('mainContent');
+const typeKeys=Object.keys(groups);
+typeKeys.forEach((type,ti)=>{
+  const meta=TYPE_META[type]||{label:type,icon:'📄'};
+  const items=groups[type];
+  const tab=document.createElement('div');
+  tab.className='tab'+(ti===0?' active':'');
+  tab.dataset.tab=type;
+  tab.innerHTML=meta.label+' <span class="tab-badge">'+items.length+'</span>';
+  tab.onclick=()=>switchTab(type);
+  tabsNav.appendChild(tab);
+  const panel=document.createElement('div');
+  panel.className='tab-panel'+(ti===0?' active':'');
+  panel.id='panel-'+type;
+  panel.innerHTML='<div class="panel-header"><div class="panel-title">'+meta.icon+' '+meta.label+'</div><button class="btn-bulk btn-bulk-approve" onclick="bulkApprove(''+type+'')">✓ Approve All</button></div><div class="deliverables" id="list-'+type+'"></div>';
+  mainContent.appendChild(panel);
+  const list=panel.querySelector('#list-'+type);
+  items.forEach((d,li)=>{
+    const card=document.createElement('div');
+    card.className='card';card.id='card-'+d._idx;
+    card.innerHTML='<div class="card-header" onclick="toggleCard('+d._idx+')"><div class="card-left"><div class="item-num">'+String(li+1).padStart(2,'0')+'</div><div class="card-icon">'+meta.icon+'</div><div class="card-info"><h3>'+esc(d.title)+'</h3><p>'+esc(d.description||'')+'</p></div></div><div class="card-right"><span class="status-pill '+STATUS_CLASSES[d.status]+'" id="pill-'+d._idx+'">'+STATUS_LABELS[d.status]+'</span><span class="chevron">▼</span></div></div><div class="card-body"><div class="content-preview">'+esc(d.content)+'</div><span class="feedback-label">Your Feedback</span><textarea class="feedback-textarea" id="fb-'+d._idx+'" placeholder="What do you love? What would you change? Reference the line if it helps."></textarea><div class="feedback-row"><div class="approval-btns"><button class="btn btn-approve" onclick="setStatus('+d._idx+','done')">✓ Approve</button><button class="btn btn-changes" onclick="setStatus('+d._idx+','review')">↩ Request Changes</button></div><button class="btn btn-send" onclick="sendFeedback('+d._idx+',''+type+'','+( li+1)+')">Send Feedback</button></div><div class="saved-note" id="saved-'+d._idx+'">✓ Sent — Catriona will be in touch shortly.</div></div>';
+    list.appendChild(card);
+  });
+});
+mainContent.insertAdjacentHTML('beforeend','<div class="footer"><strong>Questions?</strong> Reach out any time.<br/><a href="mailto:catriona@owlmedia247.com">catriona@owlmedia247.com</a> &nbsp;·&nbsp; <a href="https://owlmedia247.com" target="_blank">owlmedia247.com</a></div>');
+function updateStats(){const c={new:0,review:0,done:0};itemState.forEach(s=>c[s.status]++);const t=itemState.length;document.getElementById('statTotal').textContent=t;document.getElementById('statNew').textContent=c.new;document.getElementById('statApproved').textContent=c.done;document.getElementById('statChanges').textContent=c.review;const p=t?Math.round((c.done/t)*100):0;document.getElementById('progressFill').style.width=p+'%';document.getElementById('progressPct').textContent=p+'%';document.getElementById('progressLabel').textContent=c.done+' of '+t+' approved'}
+updateStats();
+function switchTab(type){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));document.querySelector('.tab[data-tab="'+type+'"]').classList.add('active');document.getElementById('panel-'+type).classList.add('active')}
+function toggleCard(i){document.getElementById('card-'+i).classList.toggle('open')}
+function setStatus(i,s){itemState[i].status=s;const p=document.getElementById('pill-'+i);p.className='status-pill '+STATUS_CLASSES[s];p.textContent=STATUS_LABELS[s];updateStats()}
+function bulkApprove(type){groups[type].forEach(d=>setStatus(d._idx,'done'))}
+function sendFeedback(i,type,num){const fb=document.getElementById('fb-'+i).value.trim();const d=DELIVERABLES[i];const sub=encodeURIComponent('Feedback: '+(TYPE_META[type]?.label||type)+' #'+num+' — '+CLIENT_NAME);const bod=encodeURIComponent('Client: '+CLIENT_NAME+'\nMonth: '+MONTH_LABEL+'\nItem: '+(TYPE_META[type]?.label||type)+' #'+num+' — '+d.title+'\nStatus: '+STATUS_LABELS[itemState[i].status]+'\n\nFeedback:\n'+(fb||'(No notes added)'));document.getElementById('saved-'+i).style.display='block';setTimeout(()=>{document.getElementById('saved-'+i).style.display='none'},5000);window.location.href='mailto:catriona@owlmedia247.com?subject='+sub+'&body='+bod}
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+</script>
+</body>
+</html>
